@@ -1,0 +1,33 @@
+# 此示例只运行 obop，不提供 TLS、反向代理、自动备份或 OneBot 就绪检查。
+services:
+  obop:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    # 只暴露到宿主机回环地址，由反向代理提供 HTTPS/WSS。
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./config.toml:/etc/obop/config.toml:ro
+      - obop-data:/var/lib/obop
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    # migrate-status 只检查现有数据库 schema，不执行 migration。
+    # 该检查不代表 NapCat 已连接；请另外监控 /metrics。
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/obop", "--config", "/etc/obop/config.toml", "migrate-status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  obop-data:

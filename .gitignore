@@ -1,0 +1,8 @@
+/target
+/config.toml
+/obop.db
+/obop.db-journal
+/obop.db-wal
+/obop.db-shm
+*.backup.db
+.env

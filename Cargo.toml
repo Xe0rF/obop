@@ -1,0 +1,47 @@
+[package]
+name = "obop"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "OneBot OIDC Provider"
+repository = "https://github.com/Xe0rF/obop"
+keywords = ["oidc", "oauth2", "onebot", "qq"]
+categories = ["authentication", "web-programming"]
+
+[dependencies]
+anyhow = "1.0"
+argon2 = "0.5"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["form", "macros", "ws"] }
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+ed25519-dalek = { version = "2.2", features = ["pkcs8", "rand_core"] }
+futures-util = "0.3"
+hmac = "0.12"
+http = "1.2"
+http-body-util = "0.1"
+rand = "0.9"
+rand_core = { version = "0.6", features = ["getrandom"] }
+sea-orm = { version = "1.1", features = ["macros", "runtime-tokio-rustls", "sqlx-sqlite"] }
+sea-orm-migration = { version = "1.1", features = ["runtime-tokio-rustls", "sqlx-sqlite"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+subtle = "2.6"
+thiserror = "2.0"
+time = { version = "0.3", features = ["formatting", "macros", "parsing", "serde"] }
+tokio = { version = "1.43", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-stream = "0.1"
+toml = "0.8"
+tower = { version = "0.5", features = ["limit", "timeout", "util"] }
+tower-http = { version = "0.6", features = ["catch-panic", "compression-br", "limit", "request-id", "sensitive-headers", "set-header", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+url = { version = "2.5", features = ["serde"] }
+uuid = { version = "1.12", features = ["serde", "v7"] }
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1.6"
+tempfile = "3.15"
+tokio-tungstenite = "0.26"
